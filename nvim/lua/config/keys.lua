@@ -1,13 +1,10 @@
---[[ Переменные ]]--
+-- Переменные
 -- Переменная для настройки опций Neovim
 -- Все время использовать vim.opt - не удобно, поэтому сделаем алиас
 local opt = vim.opt
-
--- Глобальные переменные
--- То же самое делаем и с vim.global
 local g = vim.g
 
---[[ Поиск ]]--
+--Поиск
 -- Игнорировать регистр при поиске
 -- Если теперь введем "IGNORE", то он найдет и "ignore"
 opt.ignorecase = true
@@ -19,30 +16,18 @@ opt.smartcase = true
 -- Подсвечивать найденные текстовые объекты
 opt.showmatch = true
 
-
---[[ Настройка табов ]]--
--- Установка количества пробельных символов, когда сдвигаем с помощью "<", ">"
--- По сути не смотря на expandtab в терминале все равно отображаются пробельные символы, поэтому установим их количество на одно нажатие этих кнопок
+-- Табуляции
 opt.shiftwidth = 4
-
--- 1 таб == 2 пробела c новой строки
--- При нажатии <CR> будут вставлять табы. Табы рисуются как пробелы. Именно поэтому мы должны установить что каждый таб в новой строке - 2 пробела
 opt.tabstop = 4
-
--- Подстраивать новые строки под предыдущий отступ
 opt.smartindent = true
 
 
---[[ Настройка панелей ]]--
+--Настройка панелей 
 -- Вертикальные сплиты становятся справа
--- По умолчанию панели в Neovim ставятся в зависимости от расположения текущей панели. Данная настройка поможет нам держать панели в порядке
 opt.splitright = true
-
 -- Горизонтальные сплиты становятся снизу
 opt.splitbelow = true
 
-
---[[ Дополнительные настройки ]]--
 -- Используем системный буфер обмена
 opt.clipboard = 'unnamedplus'
 
@@ -56,8 +41,9 @@ opt.completeopt = 'menuone,noselect'
 vim.cmd [[autocmd BufEnter * set fo-=c fo-=r fo-=o]]
 vim.opt.formatoptions:remove({ 'c', 'r', 'o' })
 
--- Закрывать буффер по двойному контрол-ви
+-- Закрывать буффер
 -- vim.keymap.set('n', '<C-w><C-w>', ':bd<CR>', { noremap = true, silent = true })
+vim.keymap.set('n', 'gw', ':bp|bd #<CR>', { noremap = true, silent = true })
 
 -- Запускать python код по контрол-р
 --vim.keymap.set('n', '<A-r>', ':w| vsplit | term py %<CR>', { noremap = true, silent = false })
@@ -73,6 +59,8 @@ end)
 
 -- Telescope
 vim.keymap.set({'n', 'v', 'i'}, '<A-f>', ':Telescope<CR>', { noremap = true, silent = false })
+vim.keymap.set('n', ',f', ':Telescope find_files<CR>', { noremap = true })
+vim.keymap.set('n', ',g', ':Telescope live_grep<CR>', { noremap = true })
 
 -- Использовать системный буффер обмена 
 vim.opt.clipboard = "unnamedplus"
@@ -83,3 +71,11 @@ vim.keymap.set("n", "[b", "<cmd>bprevious<CR>", { desc = "Previous Buffer" })
 
 -- Новая вкладка
 vim.keymap.set("n", "<A-n>", "<cmd>tabnew<CR>", { desc = "Next Buffer" })
+
+-- jk as escape
+vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode with jk" })
+vim.keymap.set("i", "kj", "<Esc>", { desc = "Exit insert mode with jk" })
+
+-- Переключение вкладок
+vim.keymap.set('n', 'H', 'gT', { noremap = true })
+vim.keymap.set('n', 'L', 'gt', { noremap = true })
