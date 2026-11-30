@@ -1,0 +1,3 @@
+-- Clipboard через локальный терминал
+--vim.g.clipboard = "osc52"
+--vim.opt.clipboard = "unnamedplus"
